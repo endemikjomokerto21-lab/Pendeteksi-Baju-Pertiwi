@@ -12,25 +12,33 @@
   <link rel="stylesheet" href="./style.css">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23091120'/%3E%3Cpath d='M13 18h38v28H13z' fill='none' stroke='%2338bdf8' stroke-width='4'/%3E%3Cpath d='M22 28h20M22 36h12' stroke='%2338bdf8' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
   <style>
-    .aesthetic-bg-wrap {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
+    .team-panel {
+      position: relative;
       overflow: hidden;
-      pointer-events: none;
-      background: #091120;
     }
-    .aesthetic-bg-video {
+    .team-panel > *:not(.team-bg-wrap) {
+      position: relative;
+      z-index: 1;
+    }
+    .team-bg-wrap {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      border-radius: inherit;
+    }
+    .team-bg-video {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      opacity: 0.28;
-      filter: saturate(1.1) contrast(1.05);
+      opacity: 0.35;
+      filter: saturate(1.15) contrast(1.05);
     }
-    .aesthetic-bg-overlay {
+    .team-bg-overlay {
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at top, rgba(9, 17, 32, 0.35), rgba(9, 17, 32, 0.85) 75%);
+      background: linear-gradient(180deg, rgba(9, 17, 32, 0.55) 0%, rgba(9, 17, 32, 0.82) 100%);
     }
   </style>
   <script type="importmap">
@@ -43,14 +51,6 @@
   <script type="module" src="./app.js"></script>
 </head>
 <body>
-  <!-- BACKGROUND VIDEO ESTETIK LOOP (Ganti src="./bg-aesthetic.mp4" sesuai file videomu) -->
-  <div class="aesthetic-bg-wrap" aria-hidden="true">
-    <video class="aesthetic-bg-video" autoplay loop muted playsinline preload="auto">
-      <source src="ghibli-coffee-shop-1920x1080.mp4" type="video/mp4">
-    </video>
-    <div class="aesthetic-bg-overlay"></div>
-  </div>
-
   <div class="app-shell">
     <header class="topbar">
       <a class="brand" href="./" aria-label="YOLO26 Studio home">
@@ -187,6 +187,14 @@
 
       <!-- BAGIAN FOTO TIM (1 KETUA + 4 ANGGOTA) 3:4 CENTER + TOMBOL < DAN > -->
       <section class="panel team-panel" aria-label="Kelompok Endemik Team">
+        <!-- VIDEO BACKGROUND KHUSUS PROFIL TIM PENGEMBANG (Ganti src="./bg-tim.mp4" sesuai file videomu) -->
+        <div class="team-bg-wrap" aria-hidden="true">
+          <video class="team-bg-video" autoplay loop muted playsinline preload="auto">
+            <source src="green-trees-with-light-rays-4k.mp4" type="video/mp4">
+          </video>
+          <div class="team-bg-overlay"></div>
+        </div>
+
         <div class="panel-heading">
           <div>
             <p class="eyebrow">05 / KELOMPOK ENDEMIK</p>
