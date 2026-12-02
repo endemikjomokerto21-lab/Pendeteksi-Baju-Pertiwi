@@ -341,8 +341,38 @@ h1 span { color: var(--accent); }
 
 /* --- Team Carousel (1 Ketua + 4 Anggota) 3:4 Center + < > --- */
 .team-panel {
+  position: relative;
   margin-top: 20px;
   padding: 20px;
+  background: linear-gradient(145deg, rgba(18, 32, 56, .62), rgba(11, 20, 36, .72));
+}
+
+.team-panel > *:not(.team-bg-wrap) {
+  position: relative;
+  z-index: 1;
+}
+
+.team-bg-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.team-bg-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: .42;
+  filter: saturate(1.15) contrast(1.05);
+}
+
+.team-bg-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(9, 17, 32, .45) 0%, rgba(9, 17, 32, .76) 100%);
 }
 
 .team-carousel {
@@ -382,7 +412,8 @@ h1 span { color: var(--accent); }
   overflow: hidden;
   border-radius: 14px;
   border: 1px solid var(--line);
-  background: rgba(6, 12, 23, .65);
+  background: rgba(6, 12, 23, .32);
+  backdrop-filter: blur(4px);
 }
 
 .team-track {
